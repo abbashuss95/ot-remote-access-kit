@@ -149,3 +149,49 @@ def test_word_templates():
                 "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}bidi") is not None, f
     pdfs = sorted((ROOT / "print").glob("*.pdf"))
     assert len(pdfs) == 16
+
+
+def _tiny_pdf(path: Path, x: int):
+    """A one-page PDF with one word at horizontal position x (points)."""
+    content = f"BT /F1 12 Tf {x} 400 Td (Edge) Tj ET".encode()
+    objs = [b"<< /Type /Catalog /Pages 2 0 R >>",
+            b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>",
+            b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream",
+            b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    out, offsets = bytearray(b"%PDF-1.4\n"), []
+    for i, o in enumerate(objs, 1):
+        offsets.append(len(out))
+        out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1)
+    out += b"".join(b"%010d 00000 n \n" % off for off in offsets)
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, xref)
+    path.write_bytes(bytes(out))
+
+
+@pytest.mark.skipif(shutil.which("pdftotext") is None, reason="poppler-utils not installed")
+def test_print_margin_check_catches_edge_text(tmp_path):
+    from check_print_margins import check_pdf
+    bad, good = tmp_path / "bad.pdf", tmp_path / "good.pdf"
+    _tiny_pdf(bad, 3)
+    _tiny_pdf(good, 72)
+    assert check_pdf(bad), "text 3 pt from the edge should be reported"
+    assert not check_pdf(good)
+
+
+@pytest.mark.skipif(shutil.which("pdftotext") is None, reason="poppler-utils not installed")
+def test_shipped_pdfs_keep_text_away_from_the_edges():
+    from check_print_margins import check_pdf
+    pdfs = sorted((ROOT / "print").glob("*.pdf"))
+    problems = [p for pdf in pdfs for p in check_pdf(pdf)]
+    assert not problems, "\n".join(problems[:20])
+
+
+@libreoffice
+@pytest.mark.skipif(shutil.which("pdftotext") is None, reason="poppler-utils not installed")
+def test_workbooks_print_with_margins(tmp_path):
+    from check_print_margins import check_pdf, xlsx_to_pdf
+    for x in (ROOT / "kit" / "ot-remote-access-kit.xlsx", ROOT / "examples" / "example-water-utility.xlsx"):
+        problems = check_pdf(xlsx_to_pdf(x, tmp_path))
+        assert not problems, "\n".join(problems[:20])

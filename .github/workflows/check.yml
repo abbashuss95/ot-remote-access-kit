@@ -33,7 +33,7 @@ jobs:
       - name: Install LibreOffice
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libreoffice-calc
+          sudo apt-get install -y --no-install-recommends libreoffice-calc poppler-utils
       - run: pip install pyyaml openpyxl python-docx pytest
       - name: All tests, including every formula result and the README example numbers
         run: pytest -q -rs
@@ -49,9 +49,11 @@ jobs:
       - name: Install pandoc and LibreOffice
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends pandoc libreoffice-writer fonts-noto-core
+          sudo apt-get install -y --no-install-recommends pandoc libreoffice-writer fonts-noto-core poppler-utils
       - run: pip install pyyaml python-docx
       - run: python3 scripts/build_print.py
+      - name: No text touching or cut at the page edges (Arabic and English)
+        run: python3 scripts/check_print_margins.py print/*.pdf
 
   markdown:
     name: Markdown style

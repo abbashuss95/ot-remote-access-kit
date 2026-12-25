@@ -26,6 +26,7 @@ python3 scripts/recalc.py kit/ot-remote-access-kit.xlsx examples/example-water-u
 python3 scripts/build_print.py     # Word templates and PDFs (needs pandoc, LibreOffice, python-docx)
 python3 scripts/screenshots.py     # pictures of the outputs in docs/images (needs pdftoppm, Pillow)
 TOOLS_DIR=/path/to/node_project node scripts/render_diagrams.mjs   # diagram pictures, and parses every Mermaid block
+python3 scripts/check_print_margins.py print/*.pdf   # no text touching or cut at a page edge
 python3 scripts/check.py && pytest -q
 ```
 
