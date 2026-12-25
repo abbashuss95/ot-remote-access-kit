@@ -1,6 +1,6 @@
 # Procedure: emergency (break-glass) remote access
 
-[Arabic version](emergency-access.ar.md) · Supports RA-EMG-01 and RA-EMG-02
+[Arabic version](emergency-access.ar.md) · Supports RA-⁠EMG-⁠01 and RA-⁠EMG-⁠02
 
 Use this only when waiting for the normal approval would put people, the environment or production at real
 risk, for example a process upset that only the vendor can diagnose. Inconvenience is not an emergency.
@@ -51,4 +51,4 @@ If remote access may be part of an attack, OT cybersecurity can cut it completel
 4. Check the inventory of remote paths for anything that bypasses the gateway (modems, cellular routers).
 
 Write down who can do this, how long it takes, and test it at least once a year. Record the test in the
-**Audit** sheet under RA-EMG-02. Your incident response plan should point to this section.
+**Audit** sheet under RA-⁠EMG-⁠02. Your incident response plan should point to this section.

@@ -1,6 +1,6 @@
 # Reference architecture for OT remote access
 
-[Arabic version](reference-architecture.ar.md) · Supports RA-ARC-01 to RA-ARC-06, RA-IAM-02, RA-IAM-05, RA-SES-01, RA-SES-03, RA-FILE-01
+[Arabic version](reference-architecture.ar.md) · Supports RA-⁠ARC-⁠01 to RA-⁠ARC-⁠06, RA-⁠IAM-⁠02, RA-⁠IAM-⁠05, RA-⁠SES-⁠01, RA-⁠SES-⁠03, RA-⁠FILE-⁠01
 
 The idea fits in one sentence: **every remote user goes through one door in the OT DMZ, proves who they are
 twice, is recorded, and from there reaches only the systems they were approved for, only during their window.**
@@ -70,7 +70,7 @@ much is automatic.
 ## Patterns to remove
 
 These are the paths that appear again and again in OT incidents and assessments. Search for them when you build
-the inventory (RA-GOV-02).
+the inventory (RA-⁠GOV-⁠02).
 
 | Found | Why it is dangerous | Replace with |
 |---|---|---|

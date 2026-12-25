@@ -2,7 +2,7 @@
 
 # قائمة تحقق الجلسة: قبل وأثناء وبعد
 
-[النسخة الإنجليزية](session-checklist.md) · [نسخة Word](../kit/session-checklist-ar.docx) · يدعم RA-REQ-03 وRA-SES-01 إلى RA-SES-04 وRA-FILE-01 وRA-FILE-02
+[النسخة الإنجليزية](session-checklist.md) · [نسخة Word](../kit/session-checklist-ar.docx) · يدعم RA-⁠REQ-⁠03 وRA-⁠SES-⁠01 إلى RA-⁠SES-⁠04 وRA-⁠FILE-⁠01 وRA-⁠FILE-⁠02
 
 يعبّئها الراعي (أو مهندس الموقع) لكل جلسة ويحفظها مع نموذج الطلب.
 

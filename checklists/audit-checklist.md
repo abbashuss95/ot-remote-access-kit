@@ -2,7 +2,7 @@
 
 # Remote access audit checklist
 
-[Arabic version](audit-checklist.ar.md) · Supports RA-AUD-03
+[Arabic version](audit-checklist.ar.md) · Supports RA-⁠AUD-⁠03
 
 For the yearly review or before an OTCC audit. For each requirement, choose a status and write where the evidence is. The interactive version, which works out your compliance and fills a dashboard, is the **Audit** sheet in [`kit/ot-remote-access-kit.xlsx`](../kit/ot-remote-access-kit.xlsx).
 

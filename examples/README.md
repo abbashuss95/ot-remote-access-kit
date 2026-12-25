@@ -22,7 +22,7 @@ Six requests and six sessions happened in December, including one emergency at n
 
 ## What a monthly reconciliation looks like
 
-This is the kind of short report OT security would send after the monthly check (RA-AUD-01). Every number comes from
+This is the kind of short report OT security would send after the monthly check (RA-⁠AUD-⁠01). Every number comes from
 the workbook's **Dashboard**.
 
 > **Remote access, December 2026**

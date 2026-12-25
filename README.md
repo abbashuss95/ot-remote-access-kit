@@ -61,9 +61,9 @@ Vendors and contractors need to reach PLCs, HMIs and SCADA servers to support th
 site, but it is also one of the most common ways attackers get into industrial networks: a forgotten VPN, a shared
 password, a remote desktop tool left on an HMI, a cellular modem in a cabinet.
 
-Saudi organizations that run OT have to control this under the NCA's **OTCC**, mainly controls **2-2-1-7**
-(restrict, assess, MFA, monitor), **2-4-1-9 and 2-4-1-10** (jump host in a DMZ, connect only when needed, MFA,
-session recording), **2-11-1-6** (monitor remote sessions) and **4-1** (third parties).
+Saudi organizations that run OT have to control this under the NCA's **OTCC**, mainly controls **2-⁠2-⁠1-⁠7**
+(restrict, assess, MFA, monitor), **2-⁠4-⁠1-⁠9 and 2-⁠4-⁠1-⁠10** (jump host in a DMZ, connect only when needed, MFA,
+session recording), **2-⁠11-⁠1-⁠6** (monitor remote sessions) and **4-1** (third parties).
 
 The question every site asks is *"what exactly do we have to put in place, and how do we run it every day?"*.
 This kit is the answer, ready to adapt:
@@ -91,7 +91,7 @@ This kit is the answer, ready to adapt:
 
 ## How it works
 
-Every document points to the same **36 requirements** (`RA-GOV-01` to `RA-AUD-03`), and each requirement is mapped to
+Every document points to the same **36 requirements** (`RA-⁠GOV-⁠01` to `RA-⁠AUD-⁠03`), and each requirement is mapped to
 OTCC controls and IEC 62443 references. So the policy, the checklists, the workbook and the audit all speak the same
 language.
 
@@ -224,8 +224,8 @@ checks and the dashboard work there too.
 **We supply Saudi Aramco. Does this cover SACS-210?** Not as such. This kit follows NCA OTCC and IEC 62443. Read
 SACS-210 in your own licensed copy for any extra or different requirements; this kit does not reproduce it.
 
-**Is the IEC 62443 mapping official?** No. It is this kit's reading of IEC 62443-3-3 (system requirements such as
-SR 1.13 and SR 2.6) and 62443-2-4 (service provider functional areas). The NCA's own annex mapping is in
+**Is the IEC 62443 mapping official?** No. It is this kit's reading of IEC 62443-⁠3-⁠3 (system requirements such as
+SR 1.13 and SR 2.6) and 62443-⁠2-⁠4 (service provider functional areas). The NCA's own annex mapping is in
 [otcc-mapping](https://github.com/abbashuss95/otcc-mapping). Check against your licensed copy of the standard.
 
 ## Repository layout

@@ -1,6 +1,6 @@
 # Procedure: requesting and approving a remote session
 
-[Arabic version](request-and-approval.ar.md) · Supports RA-REQ-01 to RA-REQ-04, RA-SES-01 to RA-SES-04, RA-FILE-01, RA-FILE-02
+[Arabic version](request-and-approval.ar.md) · Supports RA-⁠REQ-⁠01 to RA-⁠REQ-⁠04, RA-⁠SES-⁠01 to RA-⁠SES-⁠04, RA-⁠FILE-⁠01, RA-⁠FILE-⁠02
 
 This is the everyday procedure: a vendor needs to connect, someone asks, the right people approve, the session
 happens inside a box, and everything is closed and written down afterwards. Print it, or use the
@@ -109,7 +109,7 @@ Rules: no one approves their own request; a rejected request needs a new request
 
 OT security matches the gateway's session list against the **Requests** and **Sessions** sheets and the
 recordings. Any session without a request, without a recording, or longer than its window is investigated.
-The **Dashboard** sheet counts these for you. (RA-AUD-01)
+The **Dashboard** sheet counts these for you. (RA-⁠AUD-⁠01)
 
 ## Extensions and changes
 

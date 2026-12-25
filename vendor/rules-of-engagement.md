@@ -1,6 +1,6 @@
 # Vendor rules for remote access to our OT systems
 
-[Arabic version](rules-of-engagement.ar.md) · [Word version to sign](../kit/vendor-rules-en.docx) · Supports RA-VEN-01, RA-VEN-02
+[Arabic version](rules-of-engagement.ar.md) · [Word version to sign](../kit/vendor-rules-en.docx) · Supports RA-⁠VEN-⁠01, RA-⁠VEN-⁠02
 
 Give this page to every vendor user before their first session. It is short on purpose: one page, the rules
 they must follow, and a signature block. Replace `[[...]]` with your details.

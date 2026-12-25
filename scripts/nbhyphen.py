@@ -1,4 +1,4 @@
-"""Keep identifiers such as RA-GOV-01, 2-4-1-10 and 62443-3-3 on one line inside Markdown tables.
+"""Keep identifiers such as RA-GOV-01, 2-4-1-10 and 62443-3-3 on one line in Markdown pages (outside code blocks).
 
 Browsers may break a narrow table cell after any hyphen, which splits IDs like "RA-GOV-" / "01".
 Inside table rows we put U+2060 (word joiner, invisible) after each hyphen, so the ID cannot break
@@ -16,8 +16,6 @@ LINK_TARGET = re.compile(r"\]\([^)]*\)|(?:src|href)=\"[^\"]*\"")
 
 
 def fix_line(line: str) -> str:
-    if not line.lstrip().startswith("|"):
-        return line
     # leave link targets and HTML attributes alone
     parts, last, out = [], 0, []
     for m in LINK_TARGET.finditer(line):
@@ -32,7 +30,14 @@ def fix_line(line: str) -> str:
 
 def fix_text(text: str) -> str:
     text = text.replace("\u2011", "-").replace(WJ, "")
-    return "\n".join(fix_line(ln) for ln in text.split("\n"))
+    out, fenced = [], False
+    for ln in text.split("\n"):
+        if ln.lstrip().startswith("```"):
+            fenced = not fenced
+            out.append(ln)
+        else:
+            out.append(ln if fenced else fix_line(ln))
+    return "\n".join(out)
 
 
 if __name__ == "__main__":

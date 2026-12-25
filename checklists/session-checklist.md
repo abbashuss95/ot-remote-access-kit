@@ -1,6 +1,6 @@
 # Session checklist: before, during, after
 
-[Arabic version](session-checklist.ar.md) · [Word version](../kit/session-checklist-en.docx) · Supports RA-REQ-03, RA-SES-01 to RA-SES-04, RA-FILE-01, RA-FILE-02
+[Arabic version](session-checklist.ar.md) · [Word version](../kit/session-checklist-en.docx) · Supports RA-⁠REQ-⁠03, RA-⁠SES-⁠01 to RA-⁠SES-⁠04, RA-⁠FILE-⁠01, RA-⁠FILE-⁠02
 
 The sponsor (or site engineer) ticks this for every session and keeps it with the request form.
 
