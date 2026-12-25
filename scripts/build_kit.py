@@ -57,7 +57,7 @@ def title(ws, en: str, ar: str, note_en: str, note_ar: str):
     ws["A1"].font = Font(bold=True, size=14, color=NAVY)
     ws["A2"] = ar
     ws["A2"].font = Font(bold=True, size=13, color=NAVY)
-    ws["A2"].alignment = Alignment(horizontal="left")
+    ws["A2"].alignment = Alignment(horizontal="left", readingOrder=2)
     ws["A3"].alignment = Alignment(horizontal="left")
     ws["A3"] = f"{note_en}   |   {note_ar}"
     ws["A3"].font = Font(italic=True, color="555555")
@@ -99,13 +99,14 @@ def sheet_start(wb, org: str, asof, level: int, example: bool):
     ws.title = "Start"
     ws.sheet_view.showGridLines = False
     ws.column_dimensions["A"].width = 4
-    ws.column_dimensions["B"].width = 34
-    ws.column_dimensions["C"].width = 58
+    ws.column_dimensions["B"].width = 54
+    ws.column_dimensions["C"].width = 46
     ws.column_dimensions["D"].width = 58
     ws["B1"] = "OT Remote Access Kit"
     ws["B1"].font = Font(bold=True, size=18, color=NAVY)
     ws["B2"] = "حزمة الوصول عن بعد إلى بيئة OT"
     ws["B2"].font = Font(bold=True, size=16, color=NAVY)
+    ws["B2"].alignment = Alignment(horizontal="left", readingOrder=2)
     ws["B3"] = ("EXAMPLE with fictional data. Do not use for a real site." if example else
                 "Registers, approval matrix, session log and audit checklist for vendor remote access to OT.")
     ws["B3"].font = Font(italic=True, color="B00020" if example else "555555")
@@ -138,24 +139,25 @@ def sheet_start(wb, org: str, asof, level: int, example: bool):
 
     ws["B13"] = "How to use it, step by step"
     ws["D13"] = "طريقة الاستخدام خطوة بخطوة"
+    ws["D13"].alignment = Alignment(horizontal="right", readingOrder=2)
     for c in ("B13", "D13"):
         ws[c].font = Font(bold=True, size=12, color=NAVY)
     steps = [
         ("1. Fill the settings above (yellow cells).", "1. عبّئ الإعدادات أعلاه (الخانات الصفراء)."),
-        ("2. Vendors: one row per vendor company.", "2. Vendors: صف لكل شركة مورّدة."),
-        ("3. Accounts: one row per named vendor user.", "3. Accounts: صف لكل مستخدم مسمّى من المورّد."),
+        ("2. Vendors: one row per vendor company.", "2. ورقة Vendors: صف لكل شركة مورّدة."),
+        ("3. Accounts: one row per named vendor user.", "3. ورقة Accounts: صف لكل مستخدم مسمّى من المورّد."),
         ("4. Requests: one row per session request. Risk and approvers fill in by themselves.",
-         "4. Requests: صف لكل طلب جلسة. الخطر والمعتمِدون يُحسبون تلقائيًا."),
+         "4. ورقة Requests: صف لكل طلب جلسة، والخطر والمعتمِدون يُحسبون تلقائيًا."),
         ("5. Sessions: one row per session that actually happened (from the gateway log).",
-         "5. Sessions: صف لكل جلسة حدثت فعلًا (من سجل البوابة)."),
-        ("6. Audit: once a year, set a status for each requirement.", "6. Audit: مرة في السنة، اختر حالة لكل متطلب."),
-        ("7. Dashboard: see compliance and the problems to fix.", "7. Dashboard: شاهد نسبة الالتزام والمشاكل المطلوب حلها."),
+         "5. ورقة Sessions: صف لكل جلسة حدثت فعلًا (من سجل البوابة)."),
+        ("6. Audit: once a year, set a status for each requirement.", "6. ورقة Audit: مرة في السنة، اختر حالة لكل متطلب."),
+        ("7. Dashboard: see compliance and the problems to fix.", "7. ورقة Dashboard: شاهد نسبة الالتزام والمشاكل المطلوب حلها."),
     ]
     for i, (en, ar) in enumerate(steps, start=14):
         ws[f"B{i}"] = en
         ws.merge_cells(f"B{i}:C{i}")
         ws[f"D{i}"] = ar
-        ws[f"D{i}"].alignment = Alignment(horizontal="right", wrap_text=True)
+        ws[f"D{i}"].alignment = Alignment(horizontal="right", wrap_text=True, readingOrder=2)
         ws[f"B{i}"].alignment = WRAP
     ws["B22"] = "Colours / الألوان"
     ws["B22"].font = Font(bold=True, color=NAVY)
@@ -320,9 +322,9 @@ def sheet_sessions(wb, rows):
 def sheet_audit(wb, areas, reqs, catalog, statuses: dict):
     ws = wb.create_sheet("Audit")
     title(ws, "Audit checklist", "قائمة التدقيق", "Choose a status for each requirement", "اختر حالة لكل متطلب")
-    labels = [("ID", "الرمز"), ("Area", "المجال"), ("Requirement", "المتطلب"), ("المتطلب بالعربي", "Arabic"),
-              ("Evidence to show", "الدليل المطلوب"), ("OTCC", "OTCC"), ("OTCC levels", "المستويات"),
-              ("Applies to my level?", "ينطبق عليّ؟"), ("IEC 62443", "IEC 62443"), ("Status", "الحالة"),
+    labels = [("ID", "الرمز"), ("Area", "المجال"), ("Requirement", "المتطلب"), ("Requirement (Arabic)", "المتطلب بالعربي"),
+              ("Evidence to show", "الدليل المطلوب"), ("OTCC", "ضوابط OTCC"), ("OTCC levels", "المستويات"),
+              ("Applies to my level?", "ينطبق عليّ؟"), ("IEC 62443", "مراجع IEC"), ("Status", "الحالة"),
               ("Score", "النقاط"), ("Where is the evidence / notes", "مكان الدليل / ملاحظات"), ("Owner", "المسؤول"),
               ("Target date", "التاريخ المستهدف")]
     header(ws, 5, labels, [11, 18, 48, 48, 30, 16, 10, 11, 20, 16, 7, 32, 14, 12])
@@ -411,7 +413,7 @@ def sheet_dashboard(wb, areas, audit_first, audit_last):
     for akey, aname in areas.items():
         ws.cell(row=r, column=2, value=aname["en"])
         ar_cell = ws.cell(row=r, column=10, value=aname["ar"])
-        ar_cell.border, ar_cell.alignment = BOX, Alignment(horizontal="right")
+        ar_cell.border, ar_cell.alignment = BOX, Alignment(horizontal="right", readingOrder=2)
         name = aname["en"]
         ws.cell(row=r, column=3, value=f'=COUNTIF({a},"{name}")')
         for j, stv in zip(range(4, 9), ["Implemented", "Partial", "Not implemented", "Not applicable", "Not assessed"]):
