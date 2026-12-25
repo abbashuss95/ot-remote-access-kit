@@ -1,0 +1,24 @@
+Content license
+
+The policy template, procedures, checklists, forms, vendor rules, architecture
+pages, requirement catalogue (data/requirements.yaml), workbooks, Word and PDF
+files, diagrams and other written content of this project are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: "ot-remote-access-kit by Abbas Alhamed, CC BY 4.0".
+
+You may copy, adapt and use the templates inside your organization, including
+in documents you approve and do not publish, as long as you keep the attribution
+somewhere reasonable (for example the document footer or a references section).
+
+Not covered, and not claimed by this project:
+  - The Operational Technology Cybersecurity Controls (OTCC-1:2022), their
+    structure and control identifiers, published by the National Cybersecurity
+    Authority (NCA) of the Kingdom of Saudi Arabia. The control titles in
+    data/otcc-catalog.csv are short paraphrases taken from the otcc-mapping
+    project (CC BY 4.0, same author), not the official text.
+  - IEC 62443 identifiers, which belong to IEC/ISA.
+  - Saudi Aramco SACS-210, which is mentioned by name only.
+
+The scripts in scripts/ are licensed separately under the MIT License (LICENSE-CODE).

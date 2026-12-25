@@ -1,0 +1,14 @@
+config:
+  default: true
+  MD013: false        # long lines are fine in prose and tables
+  MD024:
+    siblings_only: true
+  MD028: false        # blank lines inside the example report quote
+  MD029: false        # numbering continues across sections on purpose
+  MD033:
+    allowed_elements: [h1, p, a, b, i, br, img, div]
+  MD036: false
+  MD041: false        # pages start with an HTML title or a generated comment
+  MD060: false        # table pipe spacing
+ignores:
+  - "node_modules/**"
