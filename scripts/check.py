@@ -48,7 +48,11 @@ def main() -> int:
 
     # requirement IDs and links in every page
     for p in md_files():
-        text = p.read_text(encoding="utf-8")
+        raw = p.read_text(encoding="utf-8")
+        for i, ln in enumerate(raw.split("\n"), 1):
+            if ln.lstrip().startswith("|") and re.search(r"RA-[A-Z]+-\d{2}|62443-\d-\d|\b\d+-\d+-\d+", re.sub(r"\]\([^)]*\)|(?:src|href)=\"[^\"]*\"", "", ln)):
+                problems.append(f"{p.relative_to(ROOT)}:{i}: ID with breakable hyphens in a table row (run scripts/nbhyphen.py)")
+        text = raw.replace("\u2060", "")
         for rid in set(RA.findall(text)):
             if rid not in ids:
                 problems.append(f"{p.relative_to(ROOT)}: unknown requirement {rid}")
@@ -62,14 +66,14 @@ def main() -> int:
 
     # the policy covers every requirement, in both languages
     for name in ("policy/remote-access-policy.md", "policy/remote-access-policy.ar.md"):
-        text = (ROOT / name).read_text(encoding="utf-8")
+        text = (ROOT / name).read_text(encoding="utf-8").replace("\u2060", "")
         missing = sorted(ids - set(RA.findall(text)))
         if missing:
             problems.append(f"{name}: requirements not covered: {', '.join(missing)}")
 
     # README coverage table agrees with the data
     rev = reverse_map(reqs)
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").replace("\u2060", "")
     for row in re.findall(r"^\| ([\d\-, ]+) \| [^|]+ \| (RA-[^|]+) \|$", readme, flags=re.M):
         controls = [c.strip() for c in row[0].split(",")]
         listed = sorted(x.strip() for x in row[1].split(","))

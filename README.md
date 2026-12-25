@@ -192,13 +192,13 @@ The kit's 36 requirements map to 46 OTCC controls. The most important ones for r
 
 | OTCC | In short (paraphrase) | Covered by |
 |---|---|---|
-| 2-2-1-7 | Restrict, risk-assess, protect with MFA and monitor remote access | RA-GOV-03, RA-REQ-01, RA-REQ-02, RA-IAM-01, RA-IAM-02, RA-IAM-04, RA-EMG-01 |
-| 2-4-1-9 | Route corporate-to-OT access through a hardened jump host in a DMZ | RA-ARC-01, RA-ARC-03 |
-| 2-4-1-10 | Connect DMZ remote access only when needed, with MFA and session recording | RA-REQ-01, RA-REQ-04, RA-IAM-02, RA-ARC-04, RA-SES-01, RA-SES-04, RA-EMG-02 |
-| 2-4-1-7 | Do not expose remote access services on external-facing hosts | RA-ARC-02 |
-| 2-11-1-6 | Monitor all remote access sessions | RA-SES-02, RA-SES-03, RA-AUD-01 |
-| 2-2-1-11 | Revoke access as soon as it is no longer needed | RA-REQ-04, RA-IAM-03, RA-SES-04, RA-AUD-02 |
-| 4-1-1-1, 4-1-1-2 | Security requirements in procurement and with third parties | RA-VEN-01, RA-VEN-02, RA-VEN-04, RA-FILE-03 |
+| 2-⁠2-⁠1-⁠7 | Restrict, risk-assess, protect with MFA and monitor remote access | RA-⁠GOV-⁠03, RA-⁠REQ-⁠01, RA-⁠REQ-⁠02, RA-⁠IAM-⁠01, RA-⁠IAM-⁠02, RA-⁠IAM-⁠04, RA-⁠EMG-⁠01 |
+| 2-⁠4-⁠1-⁠9 | Route corporate-to-OT access through a hardened jump host in a DMZ | RA-⁠ARC-⁠01, RA-⁠ARC-⁠03 |
+| 2-⁠4-⁠1-⁠10 | Connect DMZ remote access only when needed, with MFA and session recording | RA-⁠REQ-⁠01, RA-⁠REQ-⁠04, RA-⁠IAM-⁠02, RA-⁠ARC-⁠04, RA-⁠SES-⁠01, RA-⁠SES-⁠04, RA-⁠EMG-⁠02 |
+| 2-⁠4-⁠1-⁠7 | Do not expose remote access services on external-facing hosts | RA-⁠ARC-⁠02 |
+| 2-⁠11-⁠1-⁠6 | Monitor all remote access sessions | RA-⁠SES-⁠02, RA-⁠SES-⁠03, RA-⁠AUD-⁠01 |
+| 2-⁠2-⁠1-⁠11 | Revoke access as soon as it is no longer needed | RA-⁠REQ-⁠04, RA-⁠IAM-⁠03, RA-⁠SES-⁠04, RA-⁠AUD-⁠02 |
+| 4-⁠1-⁠1-⁠1, 4-⁠1-⁠1-⁠2 | Security requirements in procurement and with third parties | RA-⁠VEN-⁠01, RA-⁠VEN-⁠02, RA-⁠VEN-⁠04, RA-⁠FILE-⁠03 |
 
 Full two-way table, with facility levels and IEC 62443 references: [mapping/requirements.md](mapping/requirements.md).
 The OTCC IDs, levels and paraphrased titles come from [otcc-mapping](https://github.com/abbashuss95/otcc-mapping).

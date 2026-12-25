@@ -46,6 +46,7 @@ LINK = re.compile(r"(?<!!)\[([^\]]+)\]\((?!https?://)[^)]+\)")
 
 
 def prepare(md: str, src: str, lang: str) -> str:
+    md = md.replace("\u2060", "")  # Word handles narrow cells itself; avoid missing glyphs in Arabic fonts
     md = re.sub(r"<!--.*?-->\n*", "", md, flags=re.S)
     md = md.replace('<div dir="rtl">', "").replace("</div>", "")
     lines = md.split("\n")

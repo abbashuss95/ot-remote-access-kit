@@ -12,79 +12,79 @@ Status: ✅ Implemented · 🟡 Partial · ❌ Not implemented · ➖ Not applic
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-GOV-01 | **Approved remote access policy**<br>A written OT remote access policy is approved by management, has a named owner, and is reviewed at least every 12 months and after any major incident or change. | Signed policy with version, owner and review date. | 1-1-1, 1-1-3 | ☐ | |
-| RA-GOV-02 | **Inventory of every remote path**<br>Every way into OT from outside is listed: the approved gateway, vendor support boxes, modems, cellular routers and remote desktop tools. Any path that is not on the list is removed or disabled. | Remote path inventory, network diagram, and the last walkdown or scan that checked it. | 2-4-1-16, 2-4-1-1, 2-11-1-10 | ☐ | |
-| RA-GOV-03 | **Risk assessment and exceptions**<br>Remote access is risk-assessed for each vendor or use case before it is allowed. Anything in this kit that cannot be met is a documented exception with a reason, a compensating measure, an approver and an end date. | Risk assessment per vendor, exception register. | 1-3-1-2, 1-3-1-6, 2-2-1-7 | ☐ | |
-| RA-GOV-04 | **Roles and responsibilities**<br>The roles in the process are named: asset owner, OT security, operations shift supervisor, platform administrator and vendor sponsor, in an approved RACI. No one approves their own request. | Approved RACI, list of current approvers. | 1-2-1-1 | ☐ | |
+| RA-⁠GOV-⁠01 | **Approved remote access policy**<br>A written OT remote access policy is approved by management, has a named owner, and is reviewed at least every 12 months and after any major incident or change. | Signed policy with version, owner and review date. | 1-⁠1-⁠1, 1-⁠1-⁠3 | ☐ | |
+| RA-⁠GOV-⁠02 | **Inventory of every remote path**<br>Every way into OT from outside is listed: the approved gateway, vendor support boxes, modems, cellular routers and remote desktop tools. Any path that is not on the list is removed or disabled. | Remote path inventory, network diagram, and the last walkdown or scan that checked it. | 2-⁠4-⁠1-⁠16, 2-⁠4-⁠1-⁠1, 2-⁠11-⁠1-⁠10 | ☐ | |
+| RA-⁠GOV-⁠03 | **Risk assessment and exceptions**<br>Remote access is risk-assessed for each vendor or use case before it is allowed. Anything in this kit that cannot be met is a documented exception with a reason, a compensating measure, an approver and an end date. | Risk assessment per vendor, exception register. | 1-⁠3-⁠1-⁠2, 1-⁠3-⁠1-⁠6, 2-⁠2-⁠1-⁠7 | ☐ | |
+| RA-⁠GOV-⁠04 | **Roles and responsibilities**<br>The roles in the process are named: asset owner, OT security, operations shift supervisor, platform administrator and vendor sponsor, in an approved RACI. No one approves their own request. | Approved RACI, list of current approvers. | 1-⁠2-⁠1-⁠1 | ☐ | |
 
 ## Request and approval
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-REQ-01 | **Off by default, on by request**<br>Remote access is disabled by default. Every session needs an approved request that states the purpose, the exact assets, the time window and the change reference. | Request register; gateway showing accounts disabled outside approved windows. | 2-2-1-7, 2-4-1-10 | ☐ | |
-| RA-REQ-02 | **Approvals scaled to risk**<br>The approval matrix decides who signs: view-only work needs the asset owner; changes also need OT security and the operations shift supervisor; safety systems or firmware also need the plant manager (dual approval). | Approval matrix; sample of high-risk requests with all signatures. | 2-2-1-6, 2-2-1-7 | ☐ | |
-| RA-REQ-03 | **Operations knows before and after**<br>The operations shift supervisor confirms the plant can accept the work before the session starts, and is told when it ends and what changed. | Shift log entries or signed checklist for each session. | 2-13-1-7 | ☐ | |
-| RA-REQ-04 | **Time-boxed access**<br>Access opens only inside the approved window (suggested default: 8 hours or less) and closes by itself at the end. Extending the window needs a new approval. | Gateway schedule settings; sessions log showing no session past its window. | 2-4-1-10, 2-2-1-11 | ☐ | |
+| RA-⁠REQ-⁠01 | **Off by default, on by request**<br>Remote access is disabled by default. Every session needs an approved request that states the purpose, the exact assets, the time window and the change reference. | Request register; gateway showing accounts disabled outside approved windows. | 2-⁠2-⁠1-⁠7, 2-⁠4-⁠1-⁠10 | ☐ | |
+| RA-⁠REQ-⁠02 | **Approvals scaled to risk**<br>The approval matrix decides who signs: view-only work needs the asset owner; changes also need OT security and the operations shift supervisor; safety systems or firmware also need the plant manager (dual approval). | Approval matrix; sample of high-risk requests with all signatures. | 2-⁠2-⁠1-⁠6, 2-⁠2-⁠1-⁠7 | ☐ | |
+| RA-⁠REQ-⁠03 | **Operations knows before and after**<br>The operations shift supervisor confirms the plant can accept the work before the session starts, and is told when it ends and what changed. | Shift log entries or signed checklist for each session. | 2-⁠13-⁠1-⁠7 | ☐ | |
+| RA-⁠REQ-⁠04 | **Time-boxed access**<br>Access opens only inside the approved window (suggested default: 8 hours or less) and closes by itself at the end. Extending the window needs a new approval. | Gateway schedule settings; sessions log showing no session past its window. | 2-⁠4-⁠1-⁠10, 2-⁠2-⁠1-⁠11 | ☐ | |
 
 ## Identity and authentication
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-IAM-01 | **Named accounts only**<br>Every remote user has their own named account. Shared or generic vendor accounts (such as "vendor1" or "support") are not allowed. | Account list showing one person per account. | 2-2-1-7, 2-2-1-2 | ☐ | |
-| RA-IAM-02 | **Multi-factor authentication**<br>Every remote session uses multi-factor authentication at the entry point, before any OT system can be reached. | MFA configuration; login log showing the second factor. | 2-2-1-7, 2-4-1-10 | ☐ | |
-| RA-IAM-03 | **Accounts expire**<br>Each vendor account has an end date no later than the contract end. It is disabled when no longer needed and reviewed after incidents, role changes or architecture changes. | Account register with end dates; offboarding records. | 2-2-1-10, 2-2-1-11 | ☐ | |
-| RA-IAM-04 | **Least privilege**<br>Users reach only the assets and protocols approved for their work. View-only and engineering (change) access are separate roles. | Role definitions; per-user list of reachable assets. | 2-2-1-7, 2-4-1-14 | ☐ | |
-| RA-IAM-05 | **Passwords stay in the vault**<br>Passwords of OT assets are stored in a password vault. Where the platform supports it, they are injected into the session so the vendor never sees them. Default passwords are changed and strong password rules apply. | Vault entries for remote-reachable assets; default password status register. | 2-2-1-3, 2-2-1-8, 2-2-1-9 | ☐ | |
-| RA-IAM-06 | **Lockout and idle timeout**<br>Accounts lock after repeated failed logins, failed logins are logged, and idle remote sessions are locked or ended automatically. | Lockout and timeout settings; failed login log. | 2-2-1-4, 2-11-1-2 | ☐ | |
+| RA-⁠IAM-⁠01 | **Named accounts only**<br>Every remote user has their own named account. Shared or generic vendor accounts (such as "vendor1" or "support") are not allowed. | Account list showing one person per account. | 2-⁠2-⁠1-⁠7, 2-⁠2-⁠1-⁠2 | ☐ | |
+| RA-⁠IAM-⁠02 | **Multi-factor authentication**<br>Every remote session uses multi-factor authentication at the entry point, before any OT system can be reached. | MFA configuration; login log showing the second factor. | 2-⁠2-⁠1-⁠7, 2-⁠4-⁠1-⁠10 | ☐ | |
+| RA-⁠IAM-⁠03 | **Accounts expire**<br>Each vendor account has an end date no later than the contract end. It is disabled when no longer needed and reviewed after incidents, role changes or architecture changes. | Account register with end dates; offboarding records. | 2-⁠2-⁠1-⁠10, 2-⁠2-⁠1-⁠11 | ☐ | |
+| RA-⁠IAM-⁠04 | **Least privilege**<br>Users reach only the assets and protocols approved for their work. View-only and engineering (change) access are separate roles. | Role definitions; per-user list of reachable assets. | 2-⁠2-⁠1-⁠7, 2-⁠4-⁠1-⁠14 | ☐ | |
+| RA-⁠IAM-⁠05 | **Passwords stay in the vault**<br>Passwords of OT assets are stored in a password vault. Where the platform supports it, they are injected into the session so the vendor never sees them. Default passwords are changed and strong password rules apply. | Vault entries for remote-reachable assets; default password status register. | 2-⁠2-⁠1-⁠3, 2-⁠2-⁠1-⁠8, 2-⁠2-⁠1-⁠9 | ☐ | |
+| RA-⁠IAM-⁠06 | **Lockout and idle timeout**<br>Accounts lock after repeated failed logins, failed logins are logged, and idle remote sessions are locked or ended automatically. | Lockout and timeout settings; failed login log. | 2-⁠2-⁠1-⁠4, 2-⁠11-⁠1-⁠2 | ☐ | |
 
 ## Architecture and network path
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-ARC-01 | **One controlled path through the DMZ**<br>All remote access follows one path: remote user, then the remote access gateway in the OT DMZ, then a jump host, then the approved target. Nothing connects straight from outside to Levels 0 to 3. | Architecture diagram; firewall rules showing no direct inbound path. | 2-4-1-9, 2-4-1-13, 2-4-1-1 | ☐ | |
-| RA-ARC-02 | **Nothing listening on the internet**<br>No remote access or login service in OT is exposed directly to the internet. The gateway sits in the DMZ and, where possible, connections are brokered or started from inside. | External exposure scan result; gateway design note. | 2-4-1-7 | ☐ | |
-| RA-ARC-03 | **Hardened jump host**<br>The jump host is dedicated to remote access, patched, runs only approved applications, has no email or web browsing, is not dual-homed, and blocks clipboard and drive mapping unless approved. | Hardening checklist for the jump host; allowlisting policy. | 2-4-1-9, 2-3-1-6 | ☐ | |
-| RA-ARC-04 | **Narrow, on-demand firewall rules**<br>Firewall rules for remote access allow only the approved source, destination and port, and are enabled only while a session is approved. | Rule base extract; change records that enable and disable the rule. | 2-4-1-10, 2-4-1-6, 2-4-1-14 | ☐ | |
-| RA-ARC-05 | **Encrypted sessions**<br>Remote sessions are encrypted end to end with strong, current protocols that meet the National Cryptographic Standard. | Gateway TLS or VPN settings; crypto review. | 2-6-1-1, 2-7-1 | ☐ | |
-| RA-ARC-06 | **Vendor laptops on site**<br>A vendor laptop or USB device connects to OT on site only if it is approved, scanned and up to date, and only for the approved work. | Device approval and scan records at the site gate or scanning station. | 2-5-1-3, 2-3-1-9 | ☐ | |
+| RA-⁠ARC-⁠01 | **One controlled path through the DMZ**<br>All remote access follows one path: remote user, then the remote access gateway in the OT DMZ, then a jump host, then the approved target. Nothing connects straight from outside to Levels 0 to 3. | Architecture diagram; firewall rules showing no direct inbound path. | 2-⁠4-⁠1-⁠9, 2-⁠4-⁠1-⁠13, 2-⁠4-⁠1-⁠1 | ☐ | |
+| RA-⁠ARC-⁠02 | **Nothing listening on the internet**<br>No remote access or login service in OT is exposed directly to the internet. The gateway sits in the DMZ and, where possible, connections are brokered or started from inside. | External exposure scan result; gateway design note. | 2-⁠4-⁠1-⁠7 | ☐ | |
+| RA-⁠ARC-⁠03 | **Hardened jump host**<br>The jump host is dedicated to remote access, patched, runs only approved applications, has no email or web browsing, is not dual-homed, and blocks clipboard and drive mapping unless approved. | Hardening checklist for the jump host; allowlisting policy. | 2-⁠4-⁠1-⁠9, 2-⁠3-⁠1-⁠6 | ☐ | |
+| RA-⁠ARC-⁠04 | **Narrow, on-demand firewall rules**<br>Firewall rules for remote access allow only the approved source, destination and port, and are enabled only while a session is approved. | Rule base extract; change records that enable and disable the rule. | 2-⁠4-⁠1-⁠10, 2-⁠4-⁠1-⁠6, 2-⁠4-⁠1-⁠14 | ☐ | |
+| RA-⁠ARC-⁠05 | **Encrypted sessions**<br>Remote sessions are encrypted end to end with strong, current protocols that meet the National Cryptographic Standard. | Gateway TLS or VPN settings; crypto review. | 2-⁠6-⁠1-⁠1, 2-⁠7-⁠1 | ☐ | |
+| RA-⁠ARC-⁠06 | **Vendor laptops on site**<br>A vendor laptop or USB device connects to OT on site only if it is approved, scanned and up to date, and only for the approved work. | Device approval and scan records at the site gate or scanning station. | 2-⁠5-⁠1-⁠3, 2-⁠3-⁠1-⁠9 | ☐ | |
 
 ## Session control and monitoring
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-SES-01 | **Every session recorded**<br>Every remote session is recorded (video or keystrokes) and the recordings are kept for the agreed period, protected from change or deletion. | Recording settings and retention; sample recordings matched to requests. | 2-4-1-10, 2-3-1-10 | ☐ | |
-| RA-SES-02 | **Live watch for risky work**<br>High-risk sessions are watched live by a site engineer who can end the session at once if something looks wrong. | Session log naming the escort; platform setting for live shadowing and termination. | 2-11-1-6, 2-13-1-7 | ☐ | |
-| RA-SES-03 | **Logs and alerts**<br>Logs from the gateway, jump host and firewalls go to the central log system. Alerts fire for access outside a window, new remote paths, new sessions on OT assets, and repeated failed logins. | Log source list; alert rules; sample alert handled. | 2-11-1-1, 2-11-1-6, 2-11-1-10, 2-3-1-12 | ☐ | |
-| RA-SES-04 | **Clean close-out**<br>At the end of each session the account is disabled, the path is closed, the changes are written down, and operations confirms the plant is in a normal state. | Completed session checklists. | 2-2-1-11, 2-4-1-10 | ☐ | |
+| RA-⁠SES-⁠01 | **Every session recorded**<br>Every remote session is recorded (video or keystrokes) and the recordings are kept for the agreed period, protected from change or deletion. | Recording settings and retention; sample recordings matched to requests. | 2-⁠4-⁠1-⁠10, 2-⁠3-⁠1-⁠10 | ☐ | |
+| RA-⁠SES-⁠02 | **Live watch for risky work**<br>High-risk sessions are watched live by a site engineer who can end the session at once if something looks wrong. | Session log naming the escort; platform setting for live shadowing and termination. | 2-⁠11-⁠1-⁠6, 2-⁠13-⁠1-⁠7 | ☐ | |
+| RA-⁠SES-⁠03 | **Logs and alerts**<br>Logs from the gateway, jump host and firewalls go to the central log system. Alerts fire for access outside a window, new remote paths, new sessions on OT assets, and repeated failed logins. | Log source list; alert rules; sample alert handled. | 2-⁠11-⁠1-⁠1, 2-⁠11-⁠1-⁠6, 2-⁠11-⁠1-⁠10, 2-⁠3-⁠1-⁠12 | ☐ | |
+| RA-⁠SES-⁠04 | **Clean close-out**<br>At the end of each session the account is disabled, the path is closed, the changes are written down, and operations confirms the plant is in a normal state. | Completed session checklists. | 2-⁠2-⁠1-⁠11, 2-⁠4-⁠1-⁠10 | ☐ | |
 
 ## Files, changes and data
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-FILE-01 | **Controlled file transfer**<br>Files move only through a controlled transfer point where they are scanned and logged. No direct drive mapping and no USB pass-through. | File transfer log with scan results. | 2-3-1-9, 2-6-1-4 | ☐ | |
-| RA-FILE-02 | **Changes go through change management**<br>A program, configuration or firmware change made remotely has an approved change record, a backup taken before, and a check after. Emergency changes are controlled and reviewed afterwards. | Change records linked to session IDs; before and after backups. | 1-5-3-1, 1-5-3-4, 1-5-3-5, 2-8-1-2 | ☐ | |
-| RA-FILE-03 | **OT data stays in**<br>Vendors do not copy project files, historian data or diagrams out of OT without approval, and what they take is handled under the contract's confidentiality terms. | Approved data release records; contract confidentiality clause. | 2-6-1-4, 4-1-1-2 | ☐ | |
+| RA-⁠FILE-⁠01 | **Controlled file transfer**<br>Files move only through a controlled transfer point where they are scanned and logged. No direct drive mapping and no USB pass-through. | File transfer log with scan results. | 2-⁠3-⁠1-⁠9, 2-⁠6-⁠1-⁠4 | ☐ | |
+| RA-⁠FILE-⁠02 | **Changes go through change management**<br>A program, configuration or firmware change made remotely has an approved change record, a backup taken before, and a check after. Emergency changes are controlled and reviewed afterwards. | Change records linked to session IDs; before and after backups. | 1-⁠5-⁠3-⁠1, 1-⁠5-⁠3-⁠4, 1-⁠5-⁠3-⁠5, 2-⁠8-⁠1-⁠2 | ☐ | |
+| RA-⁠FILE-⁠03 | **OT data stays in**<br>Vendors do not copy project files, historian data or diagrams out of OT without approval, and what they take is handled under the contract's confidentiality terms. | Approved data release records; contract confidentiality clause. | 2-⁠6-⁠1-⁠4, 4-⁠1-⁠1-⁠2 | ☐ | |
 
 ## Vendor management
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-VEN-01 | **Security terms in the contract**<br>Vendor contracts require named users, prompt notice when their staff leave, incident notification, clean and patched devices, acceptance of recording and monitoring, and confidentiality. | Contract security annex. | 4-1-1-1, 4-1-1-2 | ☐ | |
-| RA-VEN-02 | **Vendor rules acknowledged**<br>Before first access, each vendor user reads and acknowledges the vendor rules of engagement in this kit and is enrolled in MFA. | Acknowledgements on file for every active vendor user. | 4-1-1-2 | ☐ | |
-| RA-VEN-03 | **Vendors reviewed**<br>Vendors with remote access are assessed before onboarding and reviewed periodically, including how they protect their own support laptops and accounts. | Vendor assessment questionnaires and review results. | 4-1-1-4, 4-1-2 | ☐ | |
-| RA-VEN-04 | **No hidden vendor channels**<br>Remote support features built into products, vendor cloud connectors and cellular modems are disabled unless approved, and if approved they go through the controlled path. | Product configuration review; procurement checklist. | 4-1-1-1, 2-4-1-6, 2-4-1-1 | ☐ | |
+| RA-⁠VEN-⁠01 | **Security terms in the contract**<br>Vendor contracts require named users, prompt notice when their staff leave, incident notification, clean and patched devices, acceptance of recording and monitoring, and confidentiality. | Contract security annex. | 4-⁠1-⁠1-⁠1, 4-⁠1-⁠1-⁠2 | ☐ | |
+| RA-⁠VEN-⁠02 | **Vendor rules acknowledged**<br>Before first access, each vendor user reads and acknowledges the vendor rules of engagement in this kit and is enrolled in MFA. | Acknowledgements on file for every active vendor user. | 4-⁠1-⁠1-⁠2 | ☐ | |
+| RA-⁠VEN-⁠03 | **Vendors reviewed**<br>Vendors with remote access are assessed before onboarding and reviewed periodically, including how they protect their own support laptops and accounts. | Vendor assessment questionnaires and review results. | 4-⁠1-⁠1-⁠4, 4-⁠1-⁠2 | ☐ | |
+| RA-⁠VEN-⁠04 | **No hidden vendor channels**<br>Remote support features built into products, vendor cloud connectors and cellular modems are disabled unless approved, and if approved they go through the controlled path. | Product configuration review; procurement checklist. | 4-⁠1-⁠1-⁠1, 2-⁠4-⁠1-⁠6, 2-⁠4-⁠1-⁠1 | ☐ | |
 
 ## Emergency access
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-EMG-01 | **Break-glass procedure**<br>Emergency access has its own procedure: a named role can approve by phone, MFA and recording still apply, and the paperwork is completed within 24 hours and reviewed. | Emergency procedure; emergency sessions with completed paperwork. | 2-2-1-7, 1-5-3-4, 2-12-1-1 | ☐ | |
-| RA-EMG-02 | **Kill switch**<br>All remote access can be cut quickly during an incident, the incident response plan says who does it and how, and it is tested at least once a year. | Incident plan step; last test record. | 2-12-1-1, 2-4-1-10 | ☐ | |
+| RA-⁠EMG-⁠01 | **Break-glass procedure**<br>Emergency access has its own procedure: a named role can approve by phone, MFA and recording still apply, and the paperwork is completed within 24 hours and reviewed. | Emergency procedure; emergency sessions with completed paperwork. | 2-⁠2-⁠1-⁠7, 1-⁠5-⁠3-⁠4, 2-⁠12-⁠1-⁠1 | ☐ | |
+| RA-⁠EMG-⁠02 | **Kill switch**<br>All remote access can be cut quickly during an incident, the incident response plan says who does it and how, and it is tested at least once a year. | Incident plan step; last test record. | 2-⁠12-⁠1-⁠1, 2-⁠4-⁠1-⁠10 | ☐ | |
 
 ## Review and audit
 
 | ID | Question | Evidence to ask for | OTCC | Status | Where is the evidence |
 |---|---|---|---|---|---|
-| RA-AUD-01 | **Monthly reconciliation**<br>Every month, sessions are matched against approved requests and recordings. Any session without a request or a recording is investigated. | Monthly reconciliation report with follow-ups. | 2-11-1-6, 2-2-2 | ☐ | |
-| RA-AUD-02 | **Quarterly account review**<br>Every quarter, vendor accounts are reviewed and expired or dormant ones (suggested: unused for 90 days) are disabled. | Signed account review; list of accounts disabled. | 2-2-1-10, 2-2-1-11, 2-2-2 | ☐ | |
-| RA-AUD-03 | **Yearly programme review**<br>Once a year the whole remote access programme is reviewed with this kit's audit checklist as part of the OTCC review, and the break-glass and kill switch are tested. | Completed audit checklist and action plan. | 1-6-1, 1-1-3 | ☐ | |
+| RA-⁠AUD-⁠01 | **Monthly reconciliation**<br>Every month, sessions are matched against approved requests and recordings. Any session without a request or a recording is investigated. | Monthly reconciliation report with follow-ups. | 2-⁠11-⁠1-⁠6, 2-⁠2-⁠2 | ☐ | |
+| RA-⁠AUD-⁠02 | **Quarterly account review**<br>Every quarter, vendor accounts are reviewed and expired or dormant ones (suggested: unused for 90 days) are disabled. | Signed account review; list of accounts disabled. | 2-⁠2-⁠1-⁠10, 2-⁠2-⁠1-⁠11, 2-⁠2-⁠2 | ☐ | |
+| RA-⁠AUD-⁠03 | **Yearly programme review**<br>Once a year the whole remote access programme is reviewed with this kit's audit checklist as part of the OTCC review, and the break-glass and kill switch are tested. | Completed audit checklist and action plan. | 1-⁠6-⁠1, 1-⁠1-⁠3 | ☐ | |

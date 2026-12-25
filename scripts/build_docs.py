@@ -133,6 +133,11 @@ def mapping_csv(areas, reqs, catalog) -> str:
     return "\ufeff" + buf.getvalue()
 
 
+def nb(text: str) -> str:
+    from nbhyphen import fix_text
+    return fix_text(text)
+
+
 def outputs() -> dict:
     catalog = load_catalog()
     areas, reqs = load_requirements()
@@ -140,11 +145,11 @@ def outputs() -> dict:
     if problems:
         sys.exit("requirements.yaml has problems:\n  " + "\n  ".join(problems))
     return {
-        ROOT / "mapping" / "requirements.md": mapping_md(areas, reqs, catalog, "en"),
-        ROOT / "mapping" / "requirements.ar.md": mapping_md(areas, reqs, catalog, "ar"),
+        ROOT / "mapping" / "requirements.md": nb(mapping_md(areas, reqs, catalog, "en")),
+        ROOT / "mapping" / "requirements.ar.md": nb(mapping_md(areas, reqs, catalog, "ar")),
         ROOT / "mapping" / "requirements.csv": mapping_csv(areas, reqs, catalog),
-        ROOT / "checklists" / "audit-checklist.md": audit_md(areas, reqs, catalog, "en"),
-        ROOT / "checklists" / "audit-checklist.ar.md": audit_md(areas, reqs, catalog, "ar"),
+        ROOT / "checklists" / "audit-checklist.md": nb(audit_md(areas, reqs, catalog, "en")),
+        ROOT / "checklists" / "audit-checklist.ar.md": nb(audit_md(areas, reqs, catalog, "ar")),
     }
 
 
