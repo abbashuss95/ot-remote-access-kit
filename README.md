@@ -96,7 +96,7 @@ OTCC controls and IEC 62443 references. So the policy, the checklists, the workb
 language.
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["1 · Policy and vendor rules<br/>approved once"] --> O["2 · Onboard vendor<br/>contract terms, named accounts,<br/>MFA, rules signed"]
     O --> R["3 · Request<br/>purpose, assets, window"]
     R --> A{"4 · Risk from<br/>target + type of work"}
